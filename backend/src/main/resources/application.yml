@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: e-wallet
+
+  main:
+    banner-mode: console
+
+  banner:
+    location: classpath:/banner.txt
+
+  output:
+    ansi:
+      enabled: always
+
+  jackson:
+    date-format: 'dd.MM.yyyy'
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/mydb
+    username: postgres
+    password: saddam
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: false
+
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 10MB
+
+logging:
+  file:
+    name: './logs/application.log'
+
+  level:
+    com.github.yildizmy: debug
+    org.springframework: warn
+    org.hibernate: error
+    org.springframework.security: error
+
+server:
+  port: 8080
+
+app:
+  security:
+    jwtSecret: mysupersecretkey
+    jwtExpirationMs: 3600000
